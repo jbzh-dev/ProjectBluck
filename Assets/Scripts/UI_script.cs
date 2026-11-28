@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 public class UI_script : MonoBehaviour
 {
     [Header("Scenes")]
-    [SerializeField] private string level1SceneName = "Level1";
+    [SerializeField] private string cutsceneSceneName_ = "Cutscene";
 
     [Header("Title")]
     public GameObject tutorialPanel;
@@ -12,7 +12,7 @@ public class UI_script : MonoBehaviour
 
     public void OnClickStart()
     {
-        SceneManager.LoadScene(level1SceneName);
+        SceneManager.LoadScene(cutsceneSceneName_);
     }
 
     public void OnClickTutorial()
