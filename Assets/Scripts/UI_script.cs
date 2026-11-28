@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 public class UI_script : MonoBehaviour
 {
     [Header("Scenes")]
-    [SerializeField] private string cutsceneSceneName_ = "Cutscene";
+    [SerializeField] private string cutsceneSceneName_ = "Cutscene1";
 
     [Header("Title")]
     public GameObject tutorialPanel;

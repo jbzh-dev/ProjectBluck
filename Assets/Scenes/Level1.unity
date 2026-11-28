@@ -1658,6 +1658,10 @@ PrefabInstance:
       propertyPath: dialoguePanel
       value: 
       objectReference: {fileID: 2066425233}
+    - target: {fileID: 3933077241782291444, guid: 18092091b49742a46afec18174968678, type: 3}
+      propertyPath: nextSceneName
+      value: Cutscene2
+      objectReference: {fileID: 0}
     - target: {fileID: 5092049235174823740, guid: 18092091b49742a46afec18174968678, type: 3}
       propertyPath: m_LocalPosition.x
       value: 182.5
