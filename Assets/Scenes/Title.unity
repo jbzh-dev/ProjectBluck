@@ -2349,7 +2349,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4dd1362587cad1f4aa1b760e1ff8818e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI_script
-  Level1: SampleScene
+  Level1: Level1
   tutorialPanel: {fileID: 1982486156}
   creditsPanel: {fileID: 1283585085}
 --- !u!114 &1385346564

@@ -3,16 +3,16 @@ using UnityEngine.SceneManagement;
 
 public class UI_script : MonoBehaviour
 {
-    [Header("SampleScene")]
-    public string Level1 = "Level1";
+    [Header("Scenes")]
+    [SerializeField] private string level1SceneName = "Level1";
 
-    [Header("Scene_title")]
+    [Header("Title")]
     public GameObject tutorialPanel;
     public GameObject creditsPanel;
 
     public void OnClickStart()
     {
-        SceneManager.LoadScene(Level1);
+        SceneManager.LoadScene(level1SceneName);
     }
 
     public void OnClickTutorial()
