@@ -1307,7 +1307,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScreenFader
   fadeImage: {fileID: 583664479}
-  startBlack: 0
+  startBlack: 1
   fadeInOnStart: 1
   fadeInDuration: 1.5
 --- !u!114 &583664479
