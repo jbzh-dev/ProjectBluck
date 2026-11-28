@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public interface IInteractable
 {
@@ -15,10 +16,17 @@ public class NPC : MonoBehaviour, IInteractable
     public TMP_Text dialogueText, nameText;
     [SerializeField] private float interactionRange = 1.5f;
 
+    [Header("After dialogue")]
+    [Tooltip("คุยจบแล้วโหลดซีนนี้ (ปล่อยว่าง = ไม่ไปไหน)")]
+    [SerializeField] private string nextSceneName = "Level2";
+    [SerializeField] private float fadeOutDuration = 1f;
+    [SerializeField] private float blackHoldBeforeLoad = 0.3f;
+
     private int dialogueIndex;
-    private bool isTyping, isDialogueActive;
+    private bool isTyping, isDialogueActive, isLoadingNext;
     private float previousTimeScale = 1f;
     private Transform playerTransform;
+    private Coroutine typingRoutine;
 
     private void Start()
     {
@@ -42,6 +50,7 @@ public class NPC : MonoBehaviour, IInteractable
 
     public bool CanInteract()
     {
+        if (isLoadingNext) return false;
         return isDialogueActive || (Time.timeScale > 0f && IsPlayerInRange());
     }
 
@@ -76,7 +85,7 @@ public class NPC : MonoBehaviour, IInteractable
             return;
         }
 
-        if (dialogueData.dialogueLines == null || dialogueData.dialogueLines.Length == 0)
+        if (dialogueData.LineCount == 0)
         {
             Debug.LogWarning("NPC dialogue data contains no dialogue lines.", this);
             return;
@@ -85,29 +94,45 @@ public class NPC : MonoBehaviour, IInteractable
         isDialogueActive = true;
         dialogueIndex = 0;
 
-        nameText.text = dialogueData.npcName;
-
         dialoguePanel.SetActive(true);
         previousTimeScale = Time.timeScale;
         Time.timeScale = 0f;
 
-        StartCoroutine(TypeLine());
+        ShowLine();
+    }
+
+    private void ShowLine()
+    {
+        if (!dialogueData.TryGetLine(dialogueIndex, out string speakerName, out Color color,
+                                     out string text, out bool autoProgress))
+        {
+            EndDialogue();
+            return;
+        }
+
+        // ชื่อและข้อความเปลี่ยนตามคนพูด
+        nameText.text = speakerName;
+        nameText.color = color;
+        dialogueText.color = color;
+
+        typingRoutine = StartCoroutine(TypeLine(text, autoProgress));
     }
 
     private void NextLine()
     {
         if (isTyping)
         {
-            StopAllCoroutines();
-            dialogueText.text = dialogueData.dialogueLines[dialogueIndex];
+            // กดข้ามการพิมพ์ → โชว์ทั้งบรรทัดทันที
+            if (typingRoutine != null) StopCoroutine(typingRoutine);
+            dialogueText.maxVisibleCharacters = int.MaxValue;
             isTyping = false;
             return;
         }
 
         dialogueIndex++;
-        if (dialogueIndex < dialogueData.dialogueLines.Length)
+        if (dialogueIndex < dialogueData.LineCount)
         {
-            StartCoroutine(TypeLine());
+            ShowLine();
         }
         else
         {
@@ -115,23 +140,25 @@ public class NPC : MonoBehaviour, IInteractable
         }
     }
 
-    private IEnumerator TypeLine()
+    private IEnumerator TypeLine(string text, bool autoProgress)
     {
         isTyping = true;
-        dialogueText.text = "";
-        string line = dialogueData.dialogueLines[dialogueIndex];
 
-        foreach (char letter in line)
+        dialogueText.text = text;
+        dialogueText.maxVisibleCharacters = 0;
+        dialogueText.ForceMeshUpdate();
+        int total = dialogueText.textInfo.characterCount;
+
+        for (int visible = 1; visible <= total; visible++)
         {
-            dialogueText.text += letter;
+            dialogueText.maxVisibleCharacters = visible;
             yield return new WaitForSecondsRealtime(Mathf.Max(0f, dialogueData.typingSpeed));
         }
 
+        dialogueText.maxVisibleCharacters = int.MaxValue;
         isTyping = false;
 
-        if (dialogueData.autoProgressLines != null
-            && dialogueData.autoProgressLines.Length > dialogueIndex
-            && dialogueData.autoProgressLines[dialogueIndex])
+        if (autoProgress)
         {
             int currentLine = dialogueIndex;
             yield return new WaitForSecondsRealtime(Mathf.Max(0f, dialogueData.autoProgressDelay));
@@ -144,24 +171,52 @@ public class NPC : MonoBehaviour, IInteractable
 
     public void EndDialogue()
     {
-        StopAllCoroutines();
-        if (isDialogueActive)
+        if (!isDialogueActive) return;
+
+        CloseDialogueUI();
+
+        if (!string.IsNullOrEmpty(nextSceneName))
+        {
+            // คุยจบ → fade ดำ แล้วไปด่านถัดไป (timeScale ยังเป็น 0 ระหว่าง fade ผู้เล่นจะไม่ขยับ)
+            isLoadingNext = true;
+            StartCoroutine(LoadNextSceneRoutine());
+        }
+        else
         {
             Time.timeScale = previousTimeScale;
         }
+    }
 
+    private void CloseDialogueUI()
+    {
+        StopAllCoroutines();
         isDialogueActive = false;
         isTyping = false;
 
         if (dialogueText != null)
         {
             dialogueText.text = "";
+            dialogueText.maxVisibleCharacters = int.MaxValue;
         }
 
         if (dialoguePanel != null)
         {
             dialoguePanel.SetActive(false);
         }
+    }
+
+    private IEnumerator LoadNextSceneRoutine()
+    {
+        ScreenFader fader = FindFirstObjectByType<ScreenFader>();
+        if (fader != null)
+        {
+            yield return fader.FadeTo(1f, fadeOutDuration);
+        }
+
+        yield return new WaitForSecondsRealtime(blackHoldBeforeLoad);
+
+        Time.timeScale = 1f; // กัน timeScale ค้างเป็น 0 ในซีนถัดไป
+        SceneManager.LoadScene(nextSceneName);
     }
 
     private bool IsPlayerInRange()
@@ -174,7 +229,8 @@ public class NPC : MonoBehaviour, IInteractable
     {
         if (isDialogueActive)
         {
-            EndDialogue();
+            CloseDialogueUI();
+            Time.timeScale = previousTimeScale;
         }
     }
 }
