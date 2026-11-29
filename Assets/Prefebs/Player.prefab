@@ -122,6 +122,7 @@ GameObject:
   - component: {fileID: 7457750134231427041}
   - component: {fileID: 7541155861455172783}
   - component: {fileID: 6149357891775891053}
+  - component: {fileID: 2041062307454997977}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -329,3 +330,24 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2041062307454997977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7863762222628802997}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98a207c2c3899fb4292a6cb5de2d7178, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
+  animator: {fileID: 0}
+  spriteRenderer: {fileID: 0}
+  attackTrigger: attack
+  attackCooldown: 0.45
+  hitDelay: 0.15
+  attackRange: 1.4
+  attackRadius: 1
+  enabledScenes:
+  - Level2
