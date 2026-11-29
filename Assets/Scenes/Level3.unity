@@ -235,6 +235,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5626229504183962552, guid: 18092091b49742a46afec18174968678, type: 3}
       insertIndex: -1
       addedObject: {fileID: 31837042}
+    - targetCorrespondingSourceObject: {fileID: 5626229504183962552, guid: 18092091b49742a46afec18174968678, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 31837043}
   m_SourcePrefab: {fileID: 100100000, guid: 18092091b49742a46afec18174968678, type: 3}
 --- !u!1 &31837041 stripped
 GameObject:
@@ -263,6 +266,27 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &31837043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 31837041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 684e384edb35d1d43ab77611c237622a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneInteract
+  sceneToLoad: CutsceneEnding
+  interactionRange: 1.5
+  interactable: 1
+  fadeOutDuration: 1
+  blackHoldBeforeLoad: 0.3
+  showPrompt: 1
+  promptText: '[E]'
+  promptHeight: 2.2
+  promptSize: 4
 --- !u!1 &119517181
 GameObject:
   m_ObjectHideFlags: 0
