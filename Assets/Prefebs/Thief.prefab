@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 5651429725498671986}
   - component: {fileID: 4526604886664751325}
   - component: {fileID: 8445601660033082673}
-  - component: {fileID: 4540560247386537345}
   - component: {fileID: 5298865418544293419}
   m_Layer: 0
   m_Name: Thief
@@ -117,22 +116,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &4540560247386537345
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2802010632766458930}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eb4953da2ed0f1940aefbad34d610ec2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FaceTarget
-  target: {fileID: 3559119606192136684, guid: f1351de726b064742b827cc5e0cda42a, type: 3}
-  spriteFacesRight: 1
-  spriteRenderer: {fileID: 0}
-  deadZone: 0.05
 --- !u!114 &5298865418544293419
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -149,9 +132,9 @@ MonoBehaviour:
   startDelay: 4
   spawnSide: 0
   spawnMargin: 2
-  runSpeed: 9
+  runSpeed: 20
   grabRange: 1.3
-  spriteFacesRight: 0
+  runSpriteFacesRight: 1
   startGauge: 0.2
   gainPerClick: 0.09
   decayPerSecond: 0.18
@@ -166,7 +149,7 @@ MonoBehaviour:
   - {fileID: 2737214274178042483, guid: ce30a8648ff1d2047ba9fc29bd6b630a, type: 3}
   struggleFps: 8
   struggleOffset: {x: 0, y: 0}
-  hidePlayerDuringStruggle: 0
+  hidePlayerWhileStruggling: 1
   fleeSpeed: 13
   despawnMargin: 3
   fleeMaxTime: 8

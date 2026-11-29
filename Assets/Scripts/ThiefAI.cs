@@ -35,7 +35,7 @@ public class ThiefAI : MonoBehaviour
 
     [Header("Look")]
     [Tooltip("ติ๊กถ้าภาพโจรต้นฉบับหันไปทางขวา (ถ้ารันแล้วโจรหันหลังให้ผู้เล่น ให้สลับค่านี้)")]
-    [SerializeField] private bool spriteFacesRight = false;
+    [SerializeField] private bool runSpriteFacesRight = true;
 
     [Header("Struggle (แย่งกระเป๋า)")]
     [Range(0f, 1f)] [SerializeField] private float startGauge = 0.2f;
@@ -61,7 +61,7 @@ public class ThiefAI : MonoBehaviour
     [Tooltip("ขยับตำแหน่งภาพแย่งกระเป๋า (X จะกลับด้านตามฝั่งที่โจรยืน) ใช้ปรับให้ภาพตรงกับตัวผู้เล่น")]
     [SerializeField] private Vector2 struggleOffset = Vector2.zero;
     [Tooltip("ซ่อนผู้เล่นระหว่างแย่ง และวางภาพ MainThungs ทับตำแหน่งผู้เล่น (ใช้เมื่อภาพวาดผู้เล่นมาด้วย)")]
-    [SerializeField] private bool hidePlayerDuringStruggle = true;
+    [SerializeField] private bool hidePlayerWhileStruggling = true;
 
     [Header("Flee (หลังจบการแย่ง)")]
     [SerializeField] private float fleeSpeed = 13f;
@@ -210,7 +210,7 @@ public class ThiefAI : MonoBehaviour
             sr.sprite = struggleFrames[0];
         }
 
-        if (hidePlayerDuringStruggle)
+        if (hidePlayerWhileStruggling)
         {
             // ซ่อนสไปรต์ผู้เล่นทุกตัว (ภาพ MainThungs วาดผู้เล่นมาในภาพแล้ว)
             playerSrs = player.GetComponentsInChildren<SpriteRenderer>();
@@ -242,7 +242,7 @@ public class ThiefAI : MonoBehaviour
         // โจรยืนประชิดผู้เล่น: เกจสูง → โดนดันออกไกลขึ้น + สั่น
         Vector3 playerPos = player.transform.position;
         // ซ่อนผู้เล่น = ภาพ MainThungs มีผู้เล่นอยู่ในภาพ ให้วางภาพทับตำแหน่งผู้เล่นเลย
-        float dist = hidePlayerDuringStruggle ? 0f : holdDistance + gauge * pushBackDistance;
+        float dist = hidePlayerWhileStruggling ? 0f : holdDistance + gauge * pushBackDistance;
         Vector2 shake = Random.insideUnitCircle * shakeAmount * (1f - gauge * 0.5f);
 
         transform.position = new Vector3(
@@ -353,7 +353,7 @@ public class ThiefAI : MonoBehaviour
         if (sr == null || Mathf.Abs(dirX) < 0.01f) return;
 
         bool goingRight = dirX > 0f;
-        sr.flipX = spriteFacesRight ? !goingRight : goingRight;
+        sr.flipX = runSpriteFacesRight ? !goingRight : goingRight;
     }
 
     // ───────── Gauge UI (สร้างด้วยโค้ด) ─────────
