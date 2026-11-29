@@ -514,7 +514,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 00000000i
+  m_ApplyToSortingLayers: 00000000715087f6c507d8993ff76ad0i
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -1123,6 +1123,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 442686695131783822, guid: 54d2177ee543ef44a949607ab949b41e, type: 3}
+      propertyPath: maxActiveEnemies
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 442686695131783822, guid: 54d2177ee543ef44a949607ab949b41e, type: 3}
+      propertyPath: enemyPrefab.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 442686695131783822, guid: 54d2177ee543ef44a949607ab949b41e, type: 3}
+      propertyPath: 'enemyPrefab.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2802010632766458930, guid: 27a26f99eba94e94e957a5e05cf4541a, type: 3}
     - target: {fileID: 6022893239790483702, guid: 54d2177ee543ef44a949607ab949b41e, type: 3}
       propertyPath: m_Name
       value: SpawnManager
@@ -1224,6 +1236,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8758924793692894144, guid: c31afc3973af2cc48ab18b5cf14bee1e, type: 3}
+      propertyPath: playerPrefeb
+      value: 
+      objectReference: {fileID: 7863762222628802997, guid: f1351de726b064742b827cc5e0cda42a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

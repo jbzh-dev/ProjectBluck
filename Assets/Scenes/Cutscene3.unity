@@ -2401,6 +2401,7 @@ GameObject:
   - component: {fileID: 2087073087}
   - component: {fileID: 2087073086}
   - component: {fileID: 2087073085}
+  - component: {fileID: 2087073088}
   m_Layer: 0
   m_Name: Theive
   m_TagString: Untagged
@@ -2505,6 +2506,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2087073088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087073084}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb4953da2ed0f1940aefbad34d610ec2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FaceTarget
+  target: {fileID: 1068710041}
+  spriteFacesRight: 1
+  spriteRenderer: {fileID: 0}
+  deadZone: 0.05
 --- !u!212 &2334099167677484267
 SpriteRenderer:
   serializedVersion: 3
