@@ -152,6 +152,7 @@ public class NPC : MonoBehaviour, IInteractable
         for (int visible = 1; visible <= total; visible++)
         {
             dialogueText.maxVisibleCharacters = visible;
+            PlayBlip(visible);
             yield return new WaitForSecondsRealtime(Mathf.Max(0f, dialogueData.typingSpeed));
         }
 
@@ -166,6 +167,16 @@ public class NPC : MonoBehaviour, IInteractable
             {
                 NextLine();
             }
+        }
+    }
+
+    private void PlayBlip(int visibleCount)
+    {
+        int i = visibleCount - 1;
+        TMP_TextInfo info = dialogueText.textInfo;
+        if (i >= 0 && i < info.characterCount && !char.IsWhiteSpace(info.characterInfo[i].character))
+        {
+            AudioManager.PlayTextBlip();
         }
     }
 

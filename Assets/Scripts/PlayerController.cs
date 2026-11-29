@@ -23,6 +23,8 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rigidBody;
     private bool sprintAllowed;
     private bool isSprinting;
+    private bool walkSoundOn;
+    private bool walkSoundSprint;
 
     private void Awake()
     {
@@ -44,6 +46,12 @@ public class PlayerController : MonoBehaviour
     private void OnDisable()
     {
         playerControls.Disable();
+
+        if (walkSoundOn)
+        {
+            walkSoundOn = false;
+            AudioManager.SetWalking(false);
+        }
     }
 
     private void Update()
@@ -66,6 +74,15 @@ public class PlayerController : MonoBehaviour
             {
                 animator.speed = isSprinting ? sprintAnimSpeed : 1f;
             }
+        }
+
+        // เสียงเดิน: เรียกตอนสถานะเปลี่ยนเท่านั้น (ไม่รบกวนซีนที่สคริปต์อื่นคุมเสียงเดินอยู่)
+        bool stepSound = walking && Time.timeScale > 0f; // หยุดเสียงเดินตอนเปิดบทสนทนา (timeScale = 0)
+        if (stepSound != walkSoundOn || (stepSound && isSprinting != walkSoundSprint))
+        {
+            walkSoundOn = stepSound;
+            walkSoundSprint = isSprinting;
+            AudioManager.SetWalking(stepSound, isSprinting ? 1.3f : 1f);
         }
 
         if (movement.x != 0f && spriteRenderer != null)

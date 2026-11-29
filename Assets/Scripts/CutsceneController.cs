@@ -106,6 +106,7 @@ public class CutsceneController : MonoBehaviour
         foreach (char c in grumbleLine)
         {
             speechText.text += c;
+            if (!char.IsWhiteSpace(c)) AudioManager.PlayTextBlip();
             yield return new WaitForSeconds(Mathf.Max(0f, typingSpeed));
         }
 
@@ -151,5 +152,7 @@ public class CutsceneController : MonoBehaviour
         {
             playerAnimator.SetBool("isWalking", walking);
         }
+
+        AudioManager.SetWalking(walking);
     }
 }

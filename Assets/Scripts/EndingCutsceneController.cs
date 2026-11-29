@@ -199,6 +199,14 @@ public class EndingCutsceneController : MonoBehaviour
         {
             if (skipPressed) break; // กดข้ามการพิมพ์ → โชว์ทั้งบรรทัด
             dialogueText.maxVisibleCharacters = visible;
+
+            int idx = visible - 1;
+            TMP_TextInfo info = dialogueText.textInfo;
+            if (idx < info.characterCount && !char.IsWhiteSpace(info.characterInfo[idx].character))
+            {
+                AudioManager.PlayTextBlip();
+            }
+
             yield return new WaitForSecondsRealtime(Mathf.Max(0f, dialogue.typingSpeed));
         }
 

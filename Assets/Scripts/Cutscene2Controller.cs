@@ -43,6 +43,8 @@ public class Cutscene2Controller : MonoBehaviour
     [Tooltip("ติ๊กถ้าสไปรต์หมาหันขวา (สคริปต์จะ flip ให้หันซ้ายตอนวิ่งเข้ามา)")]
     [SerializeField] private bool dogSpriteFacesRight = false;
     [SerializeField] private float dogTimeout = 8f;
+    [Tooltip("ให้ตัวที่วิ่งเข้ามาส่งเสียงเห่าตอนเข้าฉาก (Cutscene2 = หมา ติ๊ก / Cutscene3 = โจร เอาติ๊กออก)")]
+    [SerializeField] private bool dogBarks = true;
 
     [Header("Timing (วินาที)")]
     [SerializeField] private float startBlackHold = 0.5f;
@@ -130,6 +132,7 @@ public class Cutscene2Controller : MonoBehaviour
             foreach (char c in line)
             {
                 speechText.text += c;
+                if (!char.IsWhiteSpace(c)) AudioManager.PlayTextBlip();
                 yield return new WaitForSeconds(Mathf.Max(0f, typingSpeed));
             }
             yield return new WaitForSeconds(lineHoldTime);
@@ -171,6 +174,8 @@ public class Cutscene2Controller : MonoBehaviour
     private IEnumerator DogRunsIn()
     {
         if (dog == null || player == null) yield break;
+
+        if (dogBarks) AudioManager.PlayBark();
 
         float baseY = dog.position.y;
         float time = 0f;

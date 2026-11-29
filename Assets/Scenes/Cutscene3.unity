@@ -276,6 +276,7 @@ MonoBehaviour:
   dogBobSpeed: 14
   dogSpriteFacesRight: 0
   dogTimeout: 8
+  dogBarks: 0
   startBlackHold: 0.5
   fadeInDuration: 1.5
   beforeMonologue: 1.2

@@ -114,6 +114,7 @@ public class ThiefAI : MonoBehaviour
         if (spawnedBySpawnManager)
         {
             state = State.Chasing; // SpawnManager วางตำแหน่งให้แล้ว วิ่งไล่ได้เลย
+            EnterCombatMusic();
         }
         else if (sr != null)
         {
@@ -166,6 +167,7 @@ public class ThiefAI : MonoBehaviour
         if (sr != null) sr.enabled = true;
 
         state = State.Chasing;
+        EnterCombatMusic();
     }
 
     // ───────── Chasing ─────────
@@ -283,6 +285,7 @@ public class ThiefAI : MonoBehaviour
         fleeDir = new Vector2(side, 0f); // หนีออกไปทางฝั่งที่ยืนอยู่
         fleeTimer = 0f;
         state = State.Fleeing;
+        LeaveCombatMusic();
     }
 
     private void ShowPlayer()
@@ -455,12 +458,29 @@ public class ThiefAI : MonoBehaviour
     private void OnDisable()
     {
         ReleasePlayer();
+        LeaveCombatMusic();
     }
 
     private void OnDestroy()
     {
         ReleasePlayer();
         DestroyGaugeUI();
+    }
+
+    private bool inCombatMusic;
+
+    private void EnterCombatMusic()
+    {
+        if (inCombatMusic) return;
+        inCombatMusic = true;
+        AudioManager.EnterCombat(AudioManager.Combat.Thief);
+    }
+
+    private void LeaveCombatMusic()
+    {
+        if (!inCombatMusic) return;
+        inCombatMusic = false;
+        AudioManager.ExitCombat(AudioManager.Combat.Thief);
     }
 
     private void ReleasePlayer()

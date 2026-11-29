@@ -107,9 +107,22 @@ public class DogAI : MonoBehaviour, IKickable
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
     }
 
+    private bool inCombatMusic;
+
     private void OnEnable()
     {
         KickableRegistry.Register(this);
+
+        // มีหมาในฉาก = เพลง fighting dog
+        AudioManager.EnterCombat(AudioManager.Combat.Dog);
+        inCombatMusic = true;
+    }
+
+    private void LeaveCombatMusic()
+    {
+        if (!inCombatMusic) return;
+        inCombatMusic = false;
+        AudioManager.ExitCombat(AudioManager.Combat.Dog);
     }
 
     private void Start()
@@ -147,6 +160,7 @@ public class DogAI : MonoBehaviour, IKickable
                 {
                     lungeTimer = 0f;
                     state = State.Lunging;
+                    AudioManager.PlayBark();
                     break;
                 }
 
@@ -171,6 +185,7 @@ public class DogAI : MonoBehaviour, IKickable
                 {
                     lungeTimer = 0f;
                     state = State.Lunging;
+                    AudioManager.PlayBark();
                 }
                 break;
 
@@ -256,6 +271,7 @@ public class DogAI : MonoBehaviour, IKickable
         fleeTimer = 0f;
         state = State.Fleeing;
         FaceDirection(fleeDir.x);
+        LeaveCombatMusic(); // หมาโดนเตะหนีแล้ว
     }
 
     private void UpdateFlee()
@@ -320,6 +336,7 @@ public class DogAI : MonoBehaviour, IKickable
     {
         KickableRegistry.Unregister(this);
         DogAttackCoordinator.Release(this);
+        LeaveCombatMusic();
     }
 
     private void OnDestroy()

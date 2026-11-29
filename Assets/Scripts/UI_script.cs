@@ -12,21 +12,25 @@ public class UI_script : MonoBehaviour
 
     public void OnClickStart()
     {
+        AudioManager.PlayClick();
         SceneManager.LoadScene(cutsceneSceneName_);
     }
 
     public void OnClickTutorial()
     {
+        AudioManager.PlayClick();
         if (tutorialPanel != null) tutorialPanel.SetActive(true);
     }
 
     public void OnClickCredits()
     {
+        AudioManager.PlayClick();
         if (creditsPanel != null) creditsPanel.SetActive(true);
     }
 
     public void OnClickClosePanels()
     {
+        AudioManager.PlayClick();
         if (tutorialPanel != null) tutorialPanel.SetActive(false);
         if (creditsPanel != null) creditsPanel.SetActive(false);
     }

@@ -43,6 +43,7 @@ public class EnemyMove : MonoBehaviour
     {
         mainCamera = Camera.main;
         basePosition = transform.position;
+        AudioManager.PlayBike();
     }
 
     // ถูกเรียกจาก SpawnManager ตอนเกิด

@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3436658162323539989
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8676272457661363241}
+  - component: {fileID: 8200846604457988549}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8676272457661363241
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3436658162323539989}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.10705, y: -0.05662, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8200846604457988549
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3436658162323539989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64f99eb4dff139740a41774134d9f4ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  click: {fileID: 8300000, guid: 6acc35cfdcff5d74ca9f4aae3494148d, type: 3}
+  bark: {fileID: 8300000, guid: 799490866d39fb94a8c509c04d866330, type: 3}
+  bike: {fileID: 8300000, guid: 6ca91e4b2d259e74bb3c6c720d1d1714, type: 3}
+  bikeCrash: {fileID: 8300000, guid: 8ae20fc5f98e94b48890c0e806bbd1e1, type: 3}
+  textBlip: {fileID: 8300000, guid: 3f64fb39d630bdf44b2a51bd6abcef68, type: 3}
+  walk: {fileID: 8300000, guid: c351961c516eab4479111183445f8f6f, type: 3}
+  sfxVolume: 1
+  walkVolume: 0.6
+  textBlipVolume: 0.5
+  bgmTitle: {fileID: 8300000, guid: fce21e1517b3f1641890e1002755f8f1, type: 3}
+  bgmNormal: {fileID: 8300000, guid: 6065ece34f069bd489ac20115654d3b7, type: 3}
+  bgmFightingDog: {fileID: 8300000, guid: 9977602d0304c1a41a6d63b02883ce5a, type: 3}
+  bgmFightingThief: {fileID: 8300000, guid: 7d75a451c705ad84ba986434f2c61765, type: 3}
+  bgmEnding: {fileID: 8300000, guid: 95e9769ec9564c8438663ca79482454e, type: 3}
+  bgmVolume: 0.6
+  crossfadeTime: 1
+  combatReleaseDelay: 2.5
+  titleScenes:
+  - Title
+  endingScenes:
+  - CutsceneEnding
+  silentScenes:
+  - GameOver

@@ -6,6 +6,7 @@ public class Enemy : MonoBehaviour
     
     public void HitPlayer()
     {
+        AudioManager.PlayBikeCrash();
         FindAnyObjectByType<PlayerHealth>().DamagePlayer(damage);
     }
 
@@ -13,6 +14,7 @@ public class Enemy : MonoBehaviour
     {
         if (collision.gameObject.TryGetComponent<PlayerHealth>(out var playerHealth))
         {
+            AudioManager.PlayBikeCrash();
             playerHealth.DamagePlayer(damage);
         }
     }

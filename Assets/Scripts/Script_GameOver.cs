@@ -12,11 +12,13 @@ public class Scene_gameover : MonoBehaviour
 
     public void OnClickRetry()
     {
+        AudioManager.PlayClick();
         SceneManager.LoadScene(GameState.lastScene);
     }
 
     public void OnClickBackToTitle()
     {
+        AudioManager.PlayClick();
         SceneManager.LoadScene(Scene_title);
     }
 }
