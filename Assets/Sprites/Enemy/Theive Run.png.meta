@@ -1,0 +1,438 @@
+fileFormatVersion: 2
+guid: 96f2d23566a94944789af01d81bba80e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3146641842452731751
+    second: Theive Run_0
+  - first:
+      213: -1139017263959166853
+    second: Theive Run_1
+  - first:
+      213: 8629099828314901952
+    second: Theive Run_2
+  - first:
+      213: -4670552659322085654
+    second: Theive Run_3
+  - first:
+      213: 2489535297183518088
+    second: Theive Run_4
+  - first:
+      213: -8869699494366837226
+    second: Theive Run_5
+  - first:
+      213: 7616943309696432480
+    second: Theive Run_6
+  - first:
+      213: -7650054557237922318
+    second: Theive Run_7
+  - first:
+      213: -5845040286884068712
+    second: Theive Run_8
+  - first:
+      213: -2777750621966911493
+    second: Theive Run_9
+  - first:
+      213: 1240715632637625897
+    second: Theive Run_10
+  - first:
+      213: 1502337075263820082
+    second: Theive Run_11
+  - first:
+      213: -3228346475441031849
+    second: Theive Run_12
+  - first:
+      213: 4443868358501198094
+    second: Theive Run_13
+  - first:
+      213: -7009295910730257480
+    second: Theive Run_14
+  - first:
+      213: -4264354806582651246
+    second: Theive Run_15
+  - first:
+      213: -1062587978008948533
+    second: Theive Run_16
+  - first:
+      213: 32368325620069751
+    second: Theive Run_17
+  - first:
+      213: -3448802238706818630
+    second: Theive Run_18
+  - first:
+      213: -7434211209545241846
+    second: Theive Run_19
+  - first:
+      213: -1619825275880474355
+    second: Theive Run_20
+  - first:
+      213: 3775704357030721410
+    second: Theive Run_21
+  - first:
+      213: -7029885974727812801
+    second: Theive Run_22
+  - first:
+      213: -1314393520236465447
+    second: Theive Run_23
+  - first:
+      213: 8250440230887477273
+    second: Theive Run_24
+  - first:
+      213: -7620849393332377587
+    second: Theive Run_25
+  - first:
+      213: 1381261379732894501
+    second: Theive Run_26
+  - first:
+      213: 1330489794367341760
+    second: Theive Run_27
+  - first:
+      213: -937857179666177119
+    second: Theive Run_28
+  - first:
+      213: 6760786678947915284
+    second: Theive Run_29
+  - first:
+      213: -6072492548211067837
+    second: Theive Run_30
+  - first:
+      213: 3368452931869763668
+    second: Theive Run_31
+  - first:
+      213: 9143566182095885752
+    second: Theive Run_32
+  - first:
+      213: -7238206574405027433
+    second: Theive Run_33
+  - first:
+      213: 6455319640793683684
+    second: Theive Run_34
+  - first:
+      213: -7593058840811403143
+    second: Theive Run_35
+  - first:
+      213: -5377069176884638934
+    second: Theive Run_36
+  - first:
+      213: -3078009999755397211
+    second: Theive Run_37
+  - first:
+      213: 196870960433336398
+    second: Theive Run_38
+  - first:
+      213: 8029824188181503069
+    second: Theive Run_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Theive Run_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1080
+        width: 1920
+        height: 1080
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99869397ae1e454d0800000000000000
+      internalID: -3146641842452731751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Theive Run_1
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 1080
+        width: 1920
+        height: 1080
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b703dac45d56130f0800000000000000
+      internalID: -1139017263959166853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Theive Run_2
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 1080
+        width: 1920
+        height: 1080
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cd081e2398b0c770800000000000000
+      internalID: 8629099828314901952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Theive Run_3
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 1080
+        width: 1920
+        height: 1080
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeed95c1a1dde2fb0800000000000000
+      internalID: -4670552659322085654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Theive Run_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1920
+        height: 1080
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88d8b64a92b9c8220800000000000000
+      internalID: 2489535297183518088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Theive Run_5
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 0
+        width: 1920
+        height: 1080
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6168dc5bd4f78e480800000000000000
+      internalID: -8869699494366837226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Theive Run_6
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 0
+        width: 1920
+        height: 1080
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0697eb87591d4b960800000000000000
+      internalID: 7616943309696432480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Theive Run_7
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 0
+        width: 1920
+        height: 1080
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f5b97379eb85d590800000000000000
+      internalID: -7650054557237922318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8b42482874465fa4bae79ef76a4a0476
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":2.0},"gridSpriteSize":{"x":1920.0,"y":1080.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Theive Run_0: -3146641842452731751
+      Theive Run_1: -1139017263959166853
+      Theive Run_2: 8629099828314901952
+      Theive Run_3: -4670552659322085654
+      Theive Run_4: 2489535297183518088
+      Theive Run_5: -8869699494366837226
+      Theive Run_6: 7616943309696432480
+      Theive Run_7: -7650054557237922318
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
