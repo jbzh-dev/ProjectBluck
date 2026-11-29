@@ -1,6 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// ตัวกลางแจกสิทธิ์ "ใครได้โจมตีตอนนี้" ให้หมาหลายตัว
+/// จำกัดจำนวนที่โจมตีพร้อมกัน ตัวที่เหลือต้องรอ → ไม่รุมผู้เล่น
+/// </summary>
 public static class DogAttackCoordinator
 {
     private static readonly List<DogAI> attackers = new List<DogAI>();
@@ -66,6 +70,12 @@ public class DogAI : MonoBehaviour, IKickable
     [SerializeField] private float bobHeight = 0.12f;
     [SerializeField] private float bobSpeed = 14f;
 
+    [Header("Kick (โดนเตะ)")]
+    [Tooltip("ความหนาตัวหมาที่ใช้ตรวจว่าเข้ากล่องโจมตีของผู้เล่นไหม (หน่วยโลก)")]
+    [SerializeField] private float kickRadius = 0.7f;
+    [Tooltip("ถ้าผู้เล่นกำลังเตะอยู่ตอนหมาถึงระยะกัด → หมาโดนเตะแทนที่จะกัด (ปิดถ้าอยากให้ยากขึ้น)")]
+    [SerializeField] private bool swingBeatsBite = true;
+
     [Header("Flee")]
     [Tooltip("ห่างขอบจอเท่านี้ถึงจะลบทิ้ง")]
     [SerializeField] private float despawnMargin = 3f;
@@ -73,6 +83,7 @@ public class DogAI : MonoBehaviour, IKickable
 
     private State state = State.Approach;
     private PlayerHealth player;
+    private PlayerAttack playerAttack;
     private SpriteRenderer spriteRenderer;
     private Camera mainCamera;
 
@@ -85,9 +96,20 @@ public class DogAI : MonoBehaviour, IKickable
     private Vector2 retreatDir;
     private Vector2 fleeDir;
 
+    // ───────── IKickable ─────────
+
+    public Vector2 KickPosition => transform.position;
+    public float KickRadius => kickRadius;
+    public bool CanBeKicked => state != State.Fleeing;
+
     private void Awake()
     {
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+    }
+
+    private void OnEnable()
+    {
+        KickableRegistry.Register(this);
     }
 
     private void Start()
@@ -195,6 +217,13 @@ public class DogAI : MonoBehaviour, IKickable
 
     private void Bite(Vector2 playerPos)
     {
+        // ผู้เล่นกำลังเตะอยู่ → หมาโดนเตะก่อน ไม่ทันได้กัด
+        if (swingBeatsBite && playerAttack != null && playerAttack.IsAttackActive)
+        {
+            Kick(playerPos);
+            return;
+        }
+
         player.DamagePlayer(damage);
 
         // ปล่อยสิทธิ์ทันที ตัวถัดไปจะได้พุ่งต่อ ขณะที่ตัวนี้ถอยออก
@@ -284,10 +313,12 @@ public class DogAI : MonoBehaviour, IKickable
     private void FindPlayer()
     {
         player = FindFirstObjectByType<PlayerHealth>();
+        if (player != null) playerAttack = player.GetComponent<PlayerAttack>();
     }
 
     private void OnDisable()
     {
+        KickableRegistry.Unregister(this);
         DogAttackCoordinator.Release(this);
     }
 

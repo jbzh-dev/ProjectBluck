@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0388fce78b5e7c94e9ebe00d0389d5b6, type: 3}
+  m_Name: _NPC2Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  speakers:
+  - name: Bad luck girl
+    color: {r: 0, g: 1, b: 0.52727336, a: 1}
+  - name: Stanger
+    color: {r: 0, g: 1, b: 0.98118913, a: 1}
+  lines:
+  - speakerIndex: 0
+    text: I really don't understand why people want to be me... It's not fun.
+    autoProgress: 1
+  - speakerIndex: 1
+    text: It must be hard for you.
+    autoProgress: 0
+  autoProgressDelay: 1.5
+  typingSpeed: 0.05
+  voiceSound: {fileID: 0}
+  voicePitch: 1
+  npcName: Stanger 1
+  npcPortrait: {fileID: 1766427917772726582, guid: 5f957c29c1f5752458001216d60c3346, type: 3}
+  dialogueLines: []
+  autoProgressLines: 0100y
