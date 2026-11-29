@@ -1,0 +1,401 @@
+fileFormatVersion: 2
+guid: 2f5904673038b34459900d823f29b93e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5564638494959314173
+    second: logo_ai_ict_silpakorn_university [Converted]_0
+  - first:
+      213: -4559174740057989519
+    second: logo_ai_ict_silpakorn_university [Converted]_1
+  - first:
+      213: 2570032776402930408
+    second: logo_ai_ict_silpakorn_university [Converted]_2
+  - first:
+      213: -2390442618285432163
+    second: logo_ai_ict_silpakorn_university [Converted]_3
+  - first:
+      213: -3497292804448523926
+    second: logo_ai_ict_silpakorn_university [Converted]_4
+  - first:
+      213: -5580443128905592744
+    second: logo_ai_ict_silpakorn_university [Converted]_5
+  - first:
+      213: -5086738317805869988
+    second: logo_ai_ict_silpakorn_university [Converted]_6
+  - first:
+      213: -2570078347000345233
+    second: logo_ai_ict_silpakorn_university [Converted]_7
+  - first:
+      213: -2274534433472794617
+    second: logo_ai_ict_silpakorn_university [Converted]_8
+  - first:
+      213: -240052365638866349
+    second: logo_ai_ict_silpakorn_university [Converted]_9
+  - first:
+      213: -5297947681449290912
+    second: logo_ai_ict_silpakorn_university [Converted]_10
+  - first:
+      213: 7789008052725797821
+    second: logo_ai_ict_silpakorn_university [Converted]_11
+  - first:
+      213: -3045097681701906978
+    second: logo_ai_ict_silpakorn_university [Converted]_12
+  - first:
+      213: 7272577364361478263
+    second: logo_ai_ict_silpakorn_university [Converted]_13
+  - first:
+      213: -8224714667123120935
+    second: logo_ai_ict_silpakorn_university [Converted]_14
+  - first:
+      213: -1995579904915258028
+    second: logo_ai_ict_silpakorn_university [Converted]_15
+  - first:
+      213: -1958366713196536841
+    second: logo_ai_ict_silpakorn_university [Converted]_16
+  - first:
+      213: -3357270052352688592
+    second: logo_ai_ict_silpakorn_university [Converted]_17
+  - first:
+      213: -7076598198410010551
+    second: logo_ai_ict_silpakorn_university [Converted]_18
+  - first:
+      213: -399081822822634651
+    second: logo_ai_ict_silpakorn_university [Converted]_19
+  - first:
+      213: -3334049384749585623
+    second: logo_ai_ict_silpakorn_university [Converted]_20
+  - first:
+      213: 7200605742168147142
+    second: logo_ai_ict_silpakorn_university [Converted]_21
+  - first:
+      213: -8349069675054782322
+    second: logo_ai_ict_silpakorn_university [Converted]_22
+  - first:
+      213: -1969125554127217537
+    second: logo_ai_ict_silpakorn_university [Converted]_23
+  - first:
+      213: 6376881247934030504
+    second: logo_ai_ict_silpakorn_university [Converted]_24
+  - first:
+      213: -3179882910012048455
+    second: logo_ai_ict_silpakorn_university [Converted]_25
+  - first:
+      213: 6528077410281723131
+    second: logo_ai_ict_silpakorn_university [Converted]_26
+  - first:
+      213: -239620786177672990
+    second: logo_ai_ict_silpakorn_university [Converted]_27
+  - first:
+      213: -7009175268636271989
+    second: logo_ai_ict_silpakorn_university [Converted]_28
+  - first:
+      213: -3117561540257760136
+    second: logo_ai_ict_silpakorn_university [Converted]_29
+  - first:
+      213: 5955180137145537500
+    second: logo_ai_ict_silpakorn_university [Converted]_30
+  - first:
+      213: 5571011606603608413
+    second: logo_ai_ict_silpakorn_university [Converted]_31
+  - first:
+      213: 6285559318134385935
+    second: logo_ai_ict_silpakorn_university [Converted]_32
+  - first:
+      213: 6450990792744798091
+    second: logo_ai_ict_silpakorn_university [Converted]_33
+  - first:
+      213: -6762793761824634063
+    second: logo_ai_ict_silpakorn_university [Converted]_34
+  - first:
+      213: -9124529566330915456
+    second: logo_ai_ict_silpakorn_university [Converted]_35
+  - first:
+      213: 6848836326556907302
+    second: logo_ai_ict_silpakorn_university [Converted]_36
+  - first:
+      213: 974102731529298008
+    second: logo_ai_ict_silpakorn_university [Converted]_37
+  - first:
+      213: 4485023884182998714
+    second: logo_ai_ict_silpakorn_university [Converted]_38
+  - first:
+      213: 4073866749600466198
+    second: logo_ai_ict_silpakorn_university [Converted]_39
+  - first:
+      213: 5001879261270396551
+    second: logo_ai_ict_silpakorn_university [Converted]_40
+  - first:
+      213: 4086711228384764300
+    second: logo_ai_ict_silpakorn_university [Converted]_41
+  - first:
+      213: 2093096579241758221
+    second: logo_ai_ict_silpakorn_university [Converted]_42
+  - first:
+      213: -4692686115969597043
+    second: logo_ai_ict_silpakorn_university [Converted]_43
+  - first:
+      213: 5894298379668051363
+    second: logo_ai_ict_silpakorn_university [Converted]_44
+  - first:
+      213: -8373910080754344811
+    second: logo_ai_ict_silpakorn_university [Converted]_45
+  - first:
+      213: -3243221150605717376
+    second: logo_ai_ict_silpakorn_university [Converted]_46
+  - first:
+      213: -8260169049997758209
+    second: logo_ai_ict_silpakorn_university [Converted]_47
+  - first:
+      213: -4106734279993134609
+    second: logo_ai_ict_silpakorn_university [Converted]_48
+  - first:
+      213: -3387350320490277474
+    second: logo_ai_ict_silpakorn_university [Converted]_49
+  - first:
+      213: -1571504814914084284
+    second: logo_ai_ict_silpakorn_university [Converted]_50
+  - first:
+      213: -6283974105598621409
+    second: logo_ai_ict_silpakorn_university [Converted]_51
+  - first:
+      213: 8970563558142208057
+    second: logo_ai_ict_silpakorn_university [Converted]_52
+  - first:
+      213: 2621343767533245455
+    second: logo_ai_ict_silpakorn_university [Converted]_53
+  - first:
+      213: 5671866703907751173
+    second: logo_ai_ict_silpakorn_university [Converted]_54
+  - first:
+      213: -297926052391268614
+    second: logo_ai_ict_silpakorn_university [Converted]_55
+  - first:
+      213: -1338505722566222953
+    second: logo_ai_ict_silpakorn_university [Converted]_56
+  - first:
+      213: -6387984014663469300
+    second: logo_ai_ict_silpakorn_university [Converted]_57
+  - first:
+      213: 3285129132964921374
+    second: logo_ai_ict_silpakorn_university [Converted]_58
+  - first:
+      213: 1866151019438979274
+    second: logo_ai_ict_silpakorn_university [Converted]_59
+  - first:
+      213: -965768752378237271
+    second: logo_ai_ict_silpakorn_university [Converted]_60
+  - first:
+      213: -7615574200330815055
+    second: logo_ai_ict_silpakorn_university [Converted]_61
+  - first:
+      213: -4471579677910378901
+    second: logo_ai_ict_silpakorn_university [Converted]_62
+  - first:
+      213: 4093456018726135168
+    second: logo_ai_ict_silpakorn_university [Converted]_63
+  - first:
+      213: 1344163319259205139
+    second: logo_ai_ict_silpakorn_university [Converted]_64
+  - first:
+      213: 209966477901604970
+    second: logo_ai_ict_silpakorn_university [Converted]_65
+  - first:
+      213: 918161342512797407
+    second: logo_ai_ict_silpakorn_university [Converted]_66
+  - first:
+      213: 7013758620643478059
+    second: logo_ai_ict_silpakorn_university [Converted]_67
+  - first:
+      213: 4394487794590201352
+    second: logo_ai_ict_silpakorn_university [Converted]_68
+  - first:
+      213: 2157439072330240216
+    second: logo_ai_ict_silpakorn_university [Converted]_69
+  - first:
+      213: -9075158116618394223
+    second: logo_ai_ict_silpakorn_university [Converted]_70
+  - first:
+      213: 1407773891800615452
+    second: logo_ai_ict_silpakorn_university [Converted]_71
+  - first:
+      213: 2521247414293869109
+    second: logo_ai_ict_silpakorn_university [Converted]_72
+  - first:
+      213: -1793327023186924414
+    second: logo_ai_ict_silpakorn_university [Converted]_73
+  - first:
+      213: 4189446972018794421
+    second: logo_ai_ict_silpakorn_university [Converted]_74
+  - first:
+      213: 2954496639329252061
+    second: logo_ai_ict_silpakorn_university [Converted]_75
+  - first:
+      213: -876344678781054851
+    second: logo_ai_ict_silpakorn_university [Converted]_76
+  - first:
+      213: -9215376913201426883
+    second: logo_ai_ict_silpakorn_university [Converted]_77
+  - first:
+      213: 7232337741042214711
+    second: logo_ai_ict_silpakorn_university [Converted]_78
+  - first:
+      213: -1824318549889380535
+    second: logo_ai_ict_silpakorn_university [Converted]_79
+  - first:
+      213: 6557461026444415801
+    second: logo_ai_ict_silpakorn_university [Converted]_80
+  - first:
+      213: -6771695524023077036
+    second: logo_ai_ict_silpakorn_university [Converted]_81
+  - first:
+      213: 4079651484705013980
+    second: logo_ai_ict_silpakorn_university [Converted]_82
+  - first:
+      213: -2658257951882759327
+    second: logo_ai_ict_silpakorn_university [Converted]_83
+  - first:
+      213: 469856734580793180
+    second: logo_ai_ict_silpakorn_university [Converted]_84
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: logo_ai_ict_silpakorn_university [Converted]_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 3073
+        height: 863
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df4a38b7a31993d40800000000000000
+      internalID: 5564638494959314173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0bf5f8d958756064595e349d84da64e8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceOnImport
+        value: False
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":3073.0,"y":863.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      logo_ai_ict_silpakorn_university [Converted]_0: 5564638494959314173
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
