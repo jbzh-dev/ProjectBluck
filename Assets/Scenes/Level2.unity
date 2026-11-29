@@ -514,7 +514,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 00000000i
+  m_ApplyToSortingLayers: 00000000715087f6c507d8993ff76ad0i
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -1126,6 +1126,10 @@ PrefabInstance:
     - target: {fileID: 442686695131783822, guid: 54d2177ee543ef44a949607ab949b41e, type: 3}
       propertyPath: spawnOffset
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 442686695131783822, guid: 54d2177ee543ef44a949607ab949b41e, type: 3}
+      propertyPath: maxActiveEnemies
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 442686695131783822, guid: 54d2177ee543ef44a949607ab949b41e, type: 3}
       propertyPath: enemyColors.Array.size

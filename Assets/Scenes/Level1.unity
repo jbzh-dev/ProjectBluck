@@ -4271,6 +4271,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 442686695131783822, guid: 54d2177ee543ef44a949607ab949b41e, type: 3}
+      propertyPath: maxActiveEnemies
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6022893239790483702, guid: 54d2177ee543ef44a949607ab949b41e, type: 3}
       propertyPath: m_Name
       value: SpawnManager
