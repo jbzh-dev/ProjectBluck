@@ -240,6 +240,7 @@ public class DogAI : MonoBehaviour, IKickable
         }
 
         player.DamagePlayer(damage);
+        HitEffects.Burst(transform.position, new Color(1f, 0.9f, 0.6f), 8, 5f); // รอยกัด
 
         // ปล่อยสิทธิ์ทันที ตัวถัดไปจะได้พุ่งต่อ ขณะที่ตัวนี้ถอยออก
         DogAttackCoordinator.Release(this);
@@ -256,6 +257,7 @@ public class DogAI : MonoBehaviour, IKickable
     {
         if (state == State.Fleeing) return;
 
+        HitEffects.Burst(transform.position, Color.white, 12, 6f, 0.2f); // เตะโดน
         DogAttackCoordinator.Release(this);
 
         float dx = basePos.x - kickerPosition.x;

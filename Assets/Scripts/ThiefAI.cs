@@ -232,6 +232,9 @@ public class ThiefAI : MonoBehaviour
         {
             gauge += gainPerClick;
             uiPunch = 1f;
+            // ประกายตรงจุดที่แย่งกระเป๋ากัน
+            HitEffects.Burst(Vector3.Lerp(transform.position, player.transform.position, 0.5f),
+                             new Color(1f, 0.9f, 0.4f), 5, 4f, 0.12f);
         }
 
         // โจรดึงกลับ = เกจลดเอง (หลังช่วง grace)
@@ -313,6 +316,7 @@ public class ThiefAI : MonoBehaviour
 
     private void WinStruggle()
     {
+        HitEffects.Burst(transform.position, new Color(0.5f, 1f, 0.5f), 16, 7f, 0.2f); // ชนะ
         EndStruggle();
         onStruggleWon?.Invoke();
     }
