@@ -29,6 +29,10 @@ public class AudioManager : MonoBehaviour
     [Range(0f, 1f)] public float sfxVolume = 1f;
     [Range(0f, 1f)] public float walkVolume = 0.6f;
     [Range(0f, 1f)] public float textBlipVolume = 0.5f;
+    [Tooltip("ติ๊ก = เล่นเสียงข้อความ 1 ครั้งต่อ 1 บรรทัด (ใช้เมื่อคลิปเป็นเสียงแจ้งเตือนยาวๆ ไม่ใช่เสียงติ๊กสั้นๆ)\nไม่ติ๊ก = เล่นทุกตัวอักษร")]
+    public bool textSoundOncePerLine = false;
+    [Tooltip("เสียงจักรยานเล่นนานสุดกี่วินาที (ถ้าคลิปยาว) และไม่เล่นซ้อนกัน")]
+    public float bikeMaxSeconds = 4f;
 
     [Header("BGM")]
     public AudioClip bgmTitle;
@@ -51,6 +55,8 @@ public class AudioManager : MonoBehaviour
     private AudioSource sfxSource;
     private AudioSource blipSource;
     private AudioSource walkSource;
+    private AudioSource bikeSource;
+    private float bikeStopAt;
     private AudioSource bgmA;
     private AudioSource bgmB;
     private AudioSource bgmActive; // ตัวที่กำลัง fade เข้า/เล่นอยู่
@@ -94,6 +100,7 @@ public class AudioManager : MonoBehaviour
         sfxSource = CreateSource("SFX", false);
         blipSource = CreateSource("Blip", false);
         walkSource = CreateSource("Walk", true);
+        bikeSource = CreateSource("Bike", false);
         bgmA = CreateSource("BGM_A", true);
         bgmB = CreateSource("BGM_B", true);
         bgmA.volume = bgmB.volume = 0f;
@@ -136,7 +143,7 @@ public class AudioManager : MonoBehaviour
 
     public static void PlayClick() { if (Instance != null) Instance.PlaySfx(Instance.click, 0.05f); }
     public static void PlayBark() { if (Instance != null) Instance.PlaySfx(Instance.bark, 0.15f, true); }
-    public static void PlayBike() { if (Instance != null) Instance.PlaySfx(Instance.bike, 0.3f); }
+    public static void PlayBike() { if (Instance != null) Instance.PlayBikeInternal(); }
     public static void PlayBikeCrash() { if (Instance != null) Instance.PlaySfx(Instance.bikeCrash, 0.2f); }
 
     /// <summary>เสียงพิมพ์ตัวอักษร เรียกทุกตัวอักษรที่โผล่ได้เลย (จำกัดความถี่ให้เอง)</summary>
@@ -145,8 +152,17 @@ public class AudioManager : MonoBehaviour
         if (Instance == null || Instance.textBlip == null) return;
 
         float now = Time.unscaledTime;
-        if (now - Instance.lastBlipTime < 0.035f) return;
+        float gap = now - Instance.lastBlipTime;
         Instance.lastBlipTime = now;
+
+        if (Instance.textSoundOncePerLine)
+        {
+            if (gap < 0.4f) return; // ยังอยู่บรรทัดเดิม
+        }
+        else if (gap < 0.035f)
+        {
+            return;
+        }
 
         Instance.blipSource.pitch = Random.Range(0.92f, 1.08f);
         Instance.blipSource.PlayOneShot(Instance.textBlip, Instance.textBlipVolume);
@@ -174,6 +190,16 @@ public class AudioManager : MonoBehaviour
         {
             walkSource.Stop();
         }
+    }
+
+    private void PlayBikeInternal()
+    {
+        if (bike == null || bikeSource.isPlaying) return;
+
+        bikeSource.clip = bike;
+        bikeSource.volume = sfxVolume;
+        bikeSource.Play();
+        bikeStopAt = Time.unscaledTime + Mathf.Max(0.5f, bikeMaxSeconds);
     }
 
     private void PlaySfx(AudioClip clip, float minGap, bool randomPitch = false)
@@ -220,6 +246,8 @@ public class AudioManager : MonoBehaviour
             combatHoldUntil = 0f;
             EvaluateBgm(SceneManager.GetActiveScene().name);
         }
+
+        if (bikeSource.isPlaying && Time.unscaledTime >= bikeStopAt) bikeSource.Stop();
 
         UpdateCrossfade();
     }

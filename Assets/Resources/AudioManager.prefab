@@ -53,6 +53,8 @@ MonoBehaviour:
   sfxVolume: 1
   walkVolume: 0.6
   textBlipVolume: 0.5
+  textSoundOncePerLine: 1
+  bikeMaxSeconds: 4
   bgmTitle: {fileID: 8300000, guid: fce21e1517b3f1641890e1002755f8f1, type: 3}
   bgmNormal: {fileID: 8300000, guid: 6065ece34f069bd489ac20115654d3b7, type: 3}
   bgmFightingDog: {fileID: 8300000, guid: 9977602d0304c1a41a6d63b02883ce5a, type: 3}
