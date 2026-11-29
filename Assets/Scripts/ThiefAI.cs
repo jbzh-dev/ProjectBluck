@@ -7,9 +7,10 @@ using UnityEngine.InputSystem;
 /// โจรใน Level3:
 ///   Waiting    → (โหมดวางเองในซีน) รอ startDelay วินาที (ซ่อนอยู่)
 ///   Chasing    → โผล่จากขอบจอ (SpawnManager สร้างให้ หรือ Appear เอง) วิ่งเข้าใส่ผู้เล่น (หันหน้าหาผู้เล่นตลอด)
-///   Struggling → ถึงตัวผู้เล่น: ล็อกการเดิน แล้วต้อง "คลิกซ้ายรัวๆ" เพื่อเพิ่มเกจแย่งกระเป๋า
-///                (เกจลดลงเองเรื่อยๆ ถ้าไม่คลิก) เกจเต็ม = ชนะ
-///   Fleeing    → โจรวิ่งหนีออกนอกจอแล้วหายไป ผู้เล่นขยับได้อีกครั้ง
+///   Struggling → ถึงตัวผู้เล่น: ล็อกการเดิน เล่นแอนิเมชันแย่งกระเป๋า (struggleFrames)
+///                ต้อง "คลิกซ้ายรัวๆ" เพื่อเพิ่มเกจ (เกจลดลงเองเรื่อยๆ ถ้าไม่คลิก)
+///                เกจเต็ม = ผู้เล่นชนะ / เกจหมด = โจรชนะ ผู้เล่นเสียเลือด
+///   Fleeing    → โจรวิ่งหนีออกนอกจอแล้วหายไป ผู้เล่นขยับได้อีกครั้ง (ทั้งสองกรณี)
 /// UI เกจสร้างเองตอนรัน (ไม่ต้องทำ Canvas) ลอยเหนือหัวผู้เล่น
 /// </summary>
 public class ThiefAI : MonoBehaviour
@@ -48,7 +49,21 @@ public class ThiefAI : MonoBehaviour
     [SerializeField] private float pushBackDistance = 0.8f;
     [SerializeField] private float shakeAmount = 0.08f;
 
-    [Header("Flee (หลังแพ้)")]
+    [Tooltip("ช่วงแรกของการแย่ง (วินาที) เกจยังไม่ลด กันแพ้ทันทีก่อนทันตั้งตัว")]
+    [SerializeField] private float graceTime = 1.5f;
+    [Tooltip("เลือดที่ผู้เล่นเสียเมื่อเกจหมด (โจรแย่งกระเป๋าไปได้)")]
+    [SerializeField] private int damageToPlayer = 2;
+
+    [Header("Struggle Animation (MainThungs)")]
+    [Tooltip("ลากสไปรต์ MainThungs_0..2 ใส่ที่นี่ (เปิดลูกศรของ MainThungs.png เลือกทั้ง 3 รูป แล้วลากมาวางบนชื่อช่องนี้)")]
+    [SerializeField] private Sprite[] struggleFrames;
+    [SerializeField] private float struggleFps = 8f;
+    [Tooltip("ขยับตำแหน่งภาพแย่งกระเป๋า (X จะกลับด้านตามฝั่งที่โจรยืน) ใช้ปรับให้ภาพตรงกับตัวผู้เล่น")]
+    [SerializeField] private Vector2 struggleOffset = Vector2.zero;
+    [Tooltip("ซ่อนผู้เล่นระหว่างแย่ง และวางภาพ MainThungs ทับตำแหน่งผู้เล่น (ใช้เมื่อภาพวาดผู้เล่นมาด้วย)")]
+    [SerializeField] private bool hidePlayerDuringStruggle = true;
+
+    [Header("Flee (หลังจบการแย่ง)")]
     [SerializeField] private float fleeSpeed = 13f;
     [SerializeField] private float despawnMargin = 3f;
     [SerializeField] private float fleeMaxTime = 8f;
@@ -64,6 +79,8 @@ public class ThiefAI : MonoBehaviour
     public UnityEvent onStruggleStarted;
     [Tooltip("เรียกตอนผู้เล่นแย่งกระเป๋าชนะ (เช่น ต่อด้วยจบด่าน/คัตซีน)")]
     public UnityEvent onStruggleWon;
+    [Tooltip("เรียกตอนเกจหมด โจรแย่งกระเป๋าไปได้")]
+    public UnityEvent onStruggleLost;
 
     private State state = State.Waiting;
     private SpriteRenderer sr;
@@ -74,6 +91,11 @@ public class ThiefAI : MonoBehaviour
     private float gauge;
     private float side = 1f;          // โจรอยู่ฝั่งไหนของผู้เล่น (+1 = ขวา)
     private float fleeTimer;
+    private float struggleTime;
+    private float frameTimer;
+    private Animator anim;
+    private SpriteRenderer[] playerSrs;
+    private PlayerHealth playerHealth;
     private Vector2 fleeDir;
 
     // UI (สร้างตอนรัน)
@@ -87,6 +109,7 @@ public class ThiefAI : MonoBehaviour
     private void Awake()
     {
         sr = GetComponentInChildren<SpriteRenderer>();
+        anim = GetComponentInChildren<Animator>();
 
         if (spawnedBySpawnManager)
         {
@@ -178,6 +201,22 @@ public class ThiefAI : MonoBehaviour
         side = diff.x >= 0f ? 1f : -1f;
 
         player.MovementLocked = true;
+        struggleTime = 0f;
+        frameTimer = 0f;
+
+        if (struggleFrames != null && struggleFrames.Length > 0 && sr != null)
+        {
+            if (anim != null) anim.enabled = false; // กัน animation วิ่งมาทับภาพแย่งกระเป๋า
+            sr.sprite = struggleFrames[0];
+        }
+
+        if (hidePlayerDuringStruggle)
+        {
+            // ซ่อนสไปรต์ผู้เล่นทุกตัว (ภาพ MainThungs วาดผู้เล่นมาในภาพแล้ว)
+            playerSrs = player.GetComponentsInChildren<SpriteRenderer>();
+            foreach (SpriteRenderer p in playerSrs) p.enabled = false;
+        }
+
         CreateGaugeUI();
         onStruggleStarted?.Invoke();
     }
@@ -193,18 +232,22 @@ public class ThiefAI : MonoBehaviour
             uiPunch = 1f;
         }
 
-        // โจรดึงกลับ = เกจลดเอง
-        gauge -= decayPerSecond * Time.deltaTime;
+        // โจรดึงกลับ = เกจลดเอง (หลังช่วง grace)
+        struggleTime += Time.deltaTime;
+        if (struggleTime > graceTime) gauge -= decayPerSecond * Time.deltaTime;
         gauge = Mathf.Clamp01(gauge);
+
+        AnimateStruggle();
 
         // โจรยืนประชิดผู้เล่น: เกจสูง → โดนดันออกไกลขึ้น + สั่น
         Vector3 playerPos = player.transform.position;
-        float dist = holdDistance + gauge * pushBackDistance;
+        // ซ่อนผู้เล่น = ภาพ MainThungs มีผู้เล่นอยู่ในภาพ ให้วางภาพทับตำแหน่งผู้เล่นเลย
+        float dist = hidePlayerDuringStruggle ? 0f : holdDistance + gauge * pushBackDistance;
         Vector2 shake = Random.insideUnitCircle * shakeAmount * (1f - gauge * 0.5f);
 
         transform.position = new Vector3(
-            playerPos.x + side * dist + shake.x,
-            playerPos.y + shake.y,
+            playerPos.x + side * dist + shake.x + struggleOffset.x * side,
+            playerPos.y + shake.y + struggleOffset.y,
             transform.position.z);
 
         FaceX(-side); // หันเข้าหาผู้เล่น
@@ -215,18 +258,59 @@ public class ThiefAI : MonoBehaviour
         {
             WinStruggle();
         }
+        else if (gauge <= 0f && struggleTime > graceTime)
+        {
+            LoseStruggle();
+        }
     }
 
-    private void WinStruggle()
+    private void AnimateStruggle()
+    {
+        if (sr == null || struggleFrames == null || struggleFrames.Length == 0) return;
+
+        frameTimer += Time.deltaTime * struggleFps;
+        sr.sprite = struggleFrames[(int)frameTimer % struggleFrames.Length];
+    }
+
+    /// <summary>จบการแย่ง: ลบเกจ ปลดล็อกผู้เล่น คืนภาพ/อนิเมชันวิ่ง แล้วให้โจรวิ่งหนี</summary>
+    private void EndStruggle()
     {
         DestroyGaugeUI();
+        RestoreVisuals();
 
         if (player != null) player.MovementLocked = false;
 
         fleeDir = new Vector2(side, 0f); // หนีออกไปทางฝั่งที่ยืนอยู่
         fleeTimer = 0f;
         state = State.Fleeing;
+    }
 
+    private void ShowPlayer()
+    {
+        if (playerSrs == null) return;
+        foreach (SpriteRenderer p in playerSrs) if (p != null) p.enabled = true;
+        playerSrs = null;
+    }
+
+    private void RestoreVisuals()
+    {
+        if (anim != null) anim.enabled = true;
+        ShowPlayer();
+    }
+
+    private void LoseStruggle()
+    {
+        EndStruggle();
+
+        if (playerHealth == null) playerHealth = FindFirstObjectByType<PlayerHealth>();
+        if (playerHealth != null) playerHealth.DamagePlayer(damageToPlayer);
+
+        onStruggleLost?.Invoke();
+    }
+
+    private void WinStruggle()
+    {
+        EndStruggle();
         onStruggleWon?.Invoke();
     }
 
@@ -382,9 +466,10 @@ public class ThiefAI : MonoBehaviour
     private void ReleasePlayer()
     {
         // กันผู้เล่นค้างขยับไม่ได้ ถ้าโจรถูกลบ/ปิดกลางการแย่งกัน
-        if (state == State.Struggling && player != null)
+        if (state == State.Struggling)
         {
-            player.MovementLocked = false;
+            if (player != null) player.MovementLocked = false;
+            ShowPlayer();
         }
     }
 }

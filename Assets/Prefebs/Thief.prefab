@@ -145,6 +145,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c36da8abee096f4e9765eab291bb92f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThiefAI
+  spawnedBySpawnManager: 1
   startDelay: 4
   spawnSide: 0
   spawnMargin: 2
@@ -157,6 +158,15 @@ MonoBehaviour:
   holdDistance: 1.1
   pushBackDistance: 0.8
   shakeAmount: 0.08
+  graceTime: 1.5
+  damageToPlayer: 2
+  struggleFrames:
+  - {fileID: 2018577384909007928, guid: ce30a8648ff1d2047ba9fc29bd6b630a, type: 3}
+  - {fileID: -6741404740494280649, guid: ce30a8648ff1d2047ba9fc29bd6b630a, type: 3}
+  - {fileID: 2737214274178042483, guid: ce30a8648ff1d2047ba9fc29bd6b630a, type: 3}
+  struggleFps: 8
+  struggleOffset: {x: 0, y: 0}
+  hidePlayerDuringStruggle: 0
   fleeSpeed: 13
   despawnMargin: 3
   fleeMaxTime: 8
@@ -168,5 +178,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   onStruggleWon:
+    m_PersistentCalls:
+      m_Calls: []
+  onStruggleLost:
     m_PersistentCalls:
       m_Calls: []
